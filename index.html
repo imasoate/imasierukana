@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アイドルマスター言えるかな？ - 全331人名前当てクイズ</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    background-color: #f8fafc;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(243, 79, 109, 0.08) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.08) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+    color: #1e293b;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* ブランド背景・グラデーション（単色フォールバック付きで必ず高コントラスト） */
+  .brand-765   { background-color: #e11d48 !important; background-image: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%) !important; color: #ffffff !important; border-color: #be123c !important; }
+  .brand-cg    { background-color: #2563eb !important; background-image: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%) !important; color: #ffffff !important; border-color: #1e40af !important; }
+  .brand-ml    { background-color: #d97706 !important; background-image: linear-gradient(135deg, #d97706 0%, #f59e0b 100%) !important; color: #ffffff !important; border-color: #b45309 !important; }
+  .brand-sidem { background-color: #059669 !important; background-image: linear-gradient(135deg, #059669 0%, #10b981 100%) !important; color: #ffffff !important; border-color: #047857 !important; }
+  .brand-sc    { background-color: #0284c7 !important; background-image: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important; color: #ffffff !important; border-color: #0369a1 !important; }
+  .brand-gk    { background-color: #ea580c !important; background-image: linear-gradient(135deg, #ea580c 0%, #f97316 100%) !important; color: #ffffff !important; border-color: #c2410c !important; }
+  .brand-all   { background-color: #db2777 !important; background-image: linear-gradient(135deg, #db2777 0%, #7c3aed 50%, #2563eb 100%) !important; color: #ffffff !important; border-color: #7c3aed !important; }
+
+  /* ヘッダー */
+  header {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: 20px;
+    box-shadow: 0 3px 8px rgba(124, 58, 237, 0.25);
+    user-select: none;
+  }
+  .site-title {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #db2777, #7c3aed, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #db2777;
+  }
+  .site-sub {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 700;
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-pill {
+    padding: 6px 13px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  .btn-pill:hover { filter: brightness(0.96); }
+  .btn-hint { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
+  .btn-hint.active { border-color: #f59e0b; background: #fef3c7; box-shadow: 0 0 0 2px #fbbf24; }
+  .btn-giveup { border-color: #fecdd3; background: #fff1f2; color: #e11d48; }
+  .btn-reset { border-color: #cbd5e1; background: #f1f5f9; color: #334155; }
+  .btn-x-header { border-color: #0f172a; background: #0f172a; color: #ffffff; }
+  .btn-x-header:hover { background: #1e293b; }
+
+  /* メインコンテナ */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* 設定カード */
+  .panel {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  }
+  .settings-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-area { flex: 1 1 560px; display: flex; flex-direction: column; gap: 10px; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #64748b;
+    letter-spacing: 0.04em;
+  }
+  .brand-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .brand-tab {
+    padding: 7px 13px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    background-color: #f1f5f9;
+    color: #334155;
+    transition: all 0.15s ease;
+  }
+  .brand-tab:hover { background-color: #e2e8f0; }
+  .brand-tab.selected {
+    color: #ffffff !important;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+    transform: translateY(-1px);
+  }
+
+  /* デレマス属性フィルター */
+  .attr-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 4px;
+  }
+  .attr-bar.hidden { display: none; }
+  .attr-label { font-size: 12px; font-weight: 700; color: #64748b; margin-right: 4px; }
+  .attr-btn {
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+
+  /* ルール＆タイマー */
+  .rules-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .control-group { display: flex; flex-direction: column; gap: 4px; }
+  .seg-wrap {
+    display: inline-flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 12px;
+    gap: 2px;
+  }
+  .seg-btn {
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: #475569;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: #ffffff;
+    color: #4f46e5;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  select.timer-select {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #334155;
+    cursor: pointer;
+  }
+
+  /* スティッキー入力バー */
+  .sticky-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 16px;
+    padding: 14px 16px;
+    border: 2px solid #c7d2fe;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
+  }
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .input-box-wrap {
+    position: relative;
+    flex: 1 1 280px;
+  }
+  .mic-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    pointer-events: none;
+  }
+  #idol-input {
+    width: 100%;
+    padding: 12px 120px 12px 42px;
+    font-size: 16px;
+    font-weight: 800;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  #idol-input:focus {
+    border-color: #db2777;
+    background: #ffffff;
+  }
+  #idol-input:disabled {
+    background: #f1f5f9;
+    color: #64748b;
+  }
+  .hit-badge {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #d1fae5;
+    color: #065f46;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+    display: none;
+    align-items: center;
+    gap: 4px;
+    pointer-events: none;
+  }
+  .hit-badge.show { display: flex; }
+
+  .stats-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 4px;
+  }
+  .stat-item { text-align: center; }
+  .stat-label { font-size: 10px; font-weight: 800; color: #94a3b8; }
+  .stat-val { font-size: 22px; font-weight: 900; color: #1e293b; font-variant-numeric: tabular-nums; }
+  .stat-val .pink { color: #db2777; }
+  .stat-val .indigo { color: #4f46e5; }
+  .stat-val .sub { font-size: 13px; color: #94a3b8; font-weight: 700; }
+  .stat-val.danger { color: #e11d48; }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #f1f5f9;
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.25s ease-out;
+  }
+
+  /* ブランド別グリッド */
+  #idols-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 40px;
+  }
+  .brand-card-section {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+  .brand-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .brand-title-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .brand-name {
+    font-size: 17px;
+    font-weight: 900;
+    color: #1e293b;
+  }
+  .sub-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .sub-pill {
+    padding: 2px 8px;
+    border-radius: 9999px;
+  }
+  .sub-cu { background: #fdf2f8; color: #be185d; border: 1px solid #fbcfe8; }
+  .sub-co { background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }
+  .sub-pa { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+  .brand-counter {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: #f1f5f9;
+    color: #334155;
+  }
+
+  .idol-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 480px) {
+    .idol-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .idol-slot {
+    border-radius: 12px;
+    padding: 8px 10px;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+  .idol-slot.unsolved {
+    border: 1px dashed #cbd5e1;
+    background: #f8fafc;
+  }
+  .idol-slot.solved {
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  .idol-slot.revealed {
+    border: 1px solid #fecdd3;
+    background: #fff1f2;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.82); opacity: 0.3; }
+    65% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .pop-in { animation: popIn 0.28s ease-out forwards; }
+
+  .slot-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .slot-kana-wrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+  .slot-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .slot-kana {
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .slot-kanji {
+    font-size: 14px;
+    font-weight: 900;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+  }
+  .idol-slot.revealed .slot-kana { color: #fb7185; }
+  .idol-slot.revealed .slot-kanji { color: #e11d48; }
+
+  .attr-tag {
+    font-size: 9px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .tag-Cu { background: #fce7f3; color: #be185d; }
+  .tag-Co { background: #e0f2fe; color: #0369a1; }
+  .tag-Pa { background: #fef3c7; color: #b45309; }
+
+  .q-marks {
+    text-align: center;
+    color: #cbd5e1;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    user-select: none;
+  }
+  .hint-initial {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #fef3c7;
+    color: #92400e;
+  }
+  .hint-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 3px;
+  }
+
+  /* モーダル */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: #ffffff;
+    border-radius: 24px;
+    max-width: 480px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .modal-top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+  }
+  .modal-title {
+    font-size: 21px;
+    font-weight: 900;
+    text-align: center;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+  .modal-sub {
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .res-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 900;
+    background: #fef3c7;
+    color: #92400e;
+    margin-bottom: 8px;
+  }
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 8px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .res-cell:nth-child(2) {
+    border-left: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+  }
+  .res-cell-label { font-size: 11px; font-weight: 700; color: #64748b; }
+  .res-cell-val { font-size: 20px; font-weight: 900; margin-top: 2px; }
+
+  .share-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    color: #475569;
+    margin-bottom: 6px;
+  }
+  #share-text {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 600;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    color: #1e293b;
+    resize: none;
+    margin-bottom: 14px;
+  }
+  .modal-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .modal-btns-row {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-block {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 900;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.15s;
+  }
+  .btn-block:hover { opacity: 0.92; }
+  .btn-x-post { background: #0f172a; color: #ffffff; }
+  .btn-secondary { background: #f1f5f9; color: #334155; flex: 1; }
+  .btn-danger { background: #e11d48; color: #ffffff; flex: 1; }
+
+  /* フッター */
+  footer {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 16px 36px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  /* トースト */
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 60;
+    background: #1e293b;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="header-inner">
+      <div class="title-wrap">
+        <div class="logo-badge brand-all">★</div>
+        <div>
+          <h1 class="site-title">アイドルマスター言えるかな？</h1>
+          <div class="site-sub">THE IDOLM@STER SERIES ALL 331 IDOLS QUIZ</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-result-reopen" onclick="openResultModal()" class="btn-pill btn-x-header" style="display:none;">
+          𝕏 結果・シェア
+        </button>
+        <button type="button" id="btn-hint" onclick="toggleHint()" class="btn-pill btn-hint">
+          💡 ヒント: <span id="hint-status">OFF</span>
+        </button>
+        <button type="button" id="btn-sound" onclick="toggleSound()" class="btn-pill">
+          <span id="sound-icon">🔊</span> 効果音
+        </button>
+        <button type="button" id="btn-giveup" onclick="openConfirmGiveUp()" class="btn-pill btn-giveup">
+          🏳️ ギブアップ
+        </button>
+        <button type="button" id="btn-reset" onclick="resetGame()" class="btn-pill btn-reset">
+          🔄 リセット
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main>
+    <!-- コース＆ルール設定 -->
+    <section class="panel">
+      <div class="settings-grid">
+        <div class="brand-area">
+          <div class="section-label">🎵 挑戦ブランド選択</div>
+          <div id="brand-selector" class="brand-tabs"></div>
+
+          <div id="cg-attr-bar" class="attr-bar">
+            <span class="attr-label">デレマス属性絞り込み:</span>
+            <button type="button" onclick="setCgAttr('all')" id="cg-attr-all" class="attr-btn" style="background:#2563eb;color:#ffffff;">全員 (190)</button>
+            <button type="button" onclick="setCgAttr('Cu')" id="cg-attr-Cu" class="attr-btn" style="background:#fdf2f8;color:#be185d;border-color:#fbcfe8;">Cute (65)</button>
+            <button type="button" onclick="setCgAttr('Co')" id="cg-attr-Co" class="attr-btn" style="background:#f0f9ff;color:#0369a1;border-color:#bae6fd;">Cool (65)</button>
+            <button type="button" onclick="setCgAttr('Pa')" id="cg-attr-Pa" class="attr-btn" style="background:#fffbeb;color:#b45309;border-color:#fde68a;">Passion (60)</button>
+          </div>
+        </div>
+
+        <div class="rules-area">
+          <div class="control-group">
+            <span class="section-label">判定ルール</span>
+            <div class="seg-wrap">
+              <button type="button" id="mode-easy" onclick="setMatchMode('easy')" class="seg-btn active">名前のみOK（イージー）</button>
+              <button type="button" id="mode-strict" onclick="setMatchMode('strict')" class="seg-btn">フルネーム必須（ハード）</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="timer-mode-select" class="section-label">タイマー</label>
+            <select id="timer-mode-select" onchange="changeTimerMode(this.value)" class="timer-select">
+              <option value="countup">タイムアタック（計測）</option>
+              <option value="300">制限時間 5分</option>
+              <option value="600">制限時間 10分</option>
+              <option value="900">制限時間 15分</option>
+              <option value="1800">制限時間 30分</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- スティッキー入力バー -->
+    <div class="sticky-bar">
+      <div class="input-row">
+        <div class="input-box-wrap">
+          <span class="mic-icon">🎤</span>
+          <input
+            type="text"
+            id="idol-input"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="アイドルの名前を入力（例：天海春香、うづき、手毬...）"
+          >
+          <div id="last-hit-badge" class="hit-badge">
+            <span>✓</span>
+            <span id="last-hit-name">正解！</span>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-label">プロデュース済</div>
+            <div class="stat-val">
+              <span id="score-current" class="pink">0</span>
+              <span class="sub">/ <span id="score-total">331</span></span>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-label">達成率</div>
+            <div class="stat-val">
+              <span id="score-percent" class="indigo">0.0</span><span class="sub">%</span>
+            </div>
+          </div>
+
+          <div class="stat-item" style="min-width:80px;">
+            <div class="stat-label" id="timer-label">経過時間</div>
+            <div id="timer-display" class="stat-val">00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill brand-all"></div>
+      </div>
+    </div>
+
+    <!-- アイドル一覧 -->
+    <section id="idols-container"></section>
+  </main>
+
+  <footer>
+    アイドルマスター言えるかな？ - 全6ブランド・全331アイドル対応クイズ
+  </footer>
+
+  <!-- ギブアップ確認モーダル -->
+  <div id="confirm-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="font-size:36px;text-align:center;margin-bottom:8px;">🏳️</div>
+      <h3 class="modal-title">ギブアップして答え合わせしますか？</h3>
+      <p class="modal-sub">タイマーが停止し、未回答のアイドル全員の名前が公開されます。</p>
+      <div class="modal-btns-row">
+        <button type="button" onclick="closeConfirmGiveUp()" class="btn-block btn-secondary">まだ続ける</button>
+        <button type="button" onclick="executeGiveUp()" class="btn-block btn-danger">答えを見る</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- リザルトモーダル -->
+  <div id="result-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-top-bar brand-all"></div>
+      <div style="text-align:center;margin-top:6px;">
+        <span id="result-badge" class="res-badge">👑 RESULT</span>
+        <h2 id="result-title" class="modal-title">お疲れ様でした、プロデューサー！</h2>
+        <p id="result-subtitle" class="modal-sub">コース：全ブランド</p>
+      </div>
+
+      <div class="res-grid">
+        <div class="res-cell">
+          <div class="res-cell-label">正解数</div>
+          <div class="res-cell-val" style="color:#db2777;">
+            <span id="res-score">0</span><span style="font-size:12px;color:#94a3b8;">/<span id="res-total">0</span></span>
+          </div>
+        </div>
+        <div class="res-cell">
+          <div class="res-cell-label">達成率</div>
+          <div class="res-cell-val" style="color:#4f46e5;">
+            <span id="res-percent">0</span>%
+          </div>
+        </div>
+        <div class="res-cell">
+          <div class="res-cell-label">タイム</div>
+          <div id="res-time" class="res-cell-val">00:00</div>
+        </div>
+      </div>
+
+      <div class="share-label">
+        <span>X (Twitter) 投稿文（編集可）</span>
+        <span style="color:#94a3b8;font-weight:600;">URL・ハッシュタグ自動挿入</span>
+      </div>
+      <textarea id="share-text" rows="5"></textarea>
+
+      <div class="modal-btns">
+        <button type="button" onclick="shareToTwitter()" class="btn-block btn-x-post">
+          <span>𝕏</span> X (Twitter) で結果をシェア
+        </button>
+        <div class="modal-btns-row">
+          <button type="button" onclick="copyResultText()" class="btn-block btn-secondary">📋 コピー</button>
+          <button type="button" onclick="closeResultModal()" class="btn-block btn-secondary">一覧を確認する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast">✔ <span id="toast-message">コピーしました</span></div>
+
+<script>
+// =========================================================================
+// 1. ブランド定義 & 全331名アイドルデータベース（重複なし厳密収録）
+//    - 765PRO ALLSTARS: 13名
+//    - シンデレラガールズ: 190名 (Cu:65 / Co:65 / Pa:60)
+//    - ミリオンライブ！: 39名
+//    - SideM: 49名
+//    - シャイニーカラーズ: 28名
+//    - 学園アイドルマスター: 12名
+// =========================================================================
+const BRANDS = {
+  '765':   { name: '765PRO ALLSTARS', short: '765AS', color: '#e11d48', badgeClass: 'brand-765' },
+  'cg':    { name: 'シンデレラガールズ', short: 'デレマス', color: '#2563eb', badgeClass: 'brand-cg' },
+  'ml':    { name: 'ミリオンライブ！', short: 'ミリオン', color: '#d97706', badgeClass: 'brand-ml' },
+  'sidem': { name: 'SideM', short: 'SideM', color: '#059669', badgeClass: 'brand-sidem' },
+  'sc':    { name: 'シャイニーカラーズ', short: 'シャニマス', color: '#0284c7', badgeClass: 'brand-sc' },
+  'gk':    { name: '学園アイドルマスター', short: '学マス', color: '#ea580c', badgeClass: 'brand-gk' }
+};
+
+const RAW_IDOLS = [
+  // ==================== 765PRO ALLSTARS (13名) ====================
+  ['765', '天海 春香', 'あまみ はるか', '#e22b30', 'リボン・お菓子作り・765プロの顔'],
+  ['765', '如月 千早', 'きさらぎ ちはや', '#2743d2', '蒼い鳥・歌姫・ストイック'],
+  ['765', '星井 美希', 'ほしい みき', '#b4e04b', 'おにぎり・天才肌・ハニー'],
+  ['765', '萩原 雪歩', 'はぎわら ゆきほ', '#94a3b8', '穴掘ります・お茶・犬が苦手'],
+  ['765', '高槻 やよい', 'たかつき やよい', '#f39939', 'うっうー！・もやし祭り・元気'],
+  ['765', '菊地 真', 'きくち まこと', '#515558', '王子様系・空手・かわいい服に憧れ'],
+  ['765', '水瀬 伊織', 'みなせ いおり', '#fd99e1', 'おでこ・うさちゃん・ツンデレお嬢様'],
+  ['765', '四条 貴音', 'しじょう たかね', '#a6126a', '銀色の王女・ラーメン好き・お姫ちん'],
+  ['765', '秋月 律子', 'あきづき りつこ', '#01a860', 'メガネ・プロデューサー兼任・竜宮小町'],
+  ['765', '三浦 あずさ', 'みうら あずさ', '#9238be', '迷子・お姉さん・運命の人'],
+  ['765', '双海 亜美', 'ふたみ あみ', '#eab308', '双子の妹・とかちつくちて'],
+  ['765', '双海 真美', 'ふたみ まみ', '#eab308', '双子の姉・兄ちゃん'],
+  ['765', '我那覇 響', 'がなは ひびき', '#01adb9', '沖縄出身・ハム蔵・完璧'],
+
+  // ==================== シンデレラガールズ Cute (65名) ====================
+  ['cg', '島村 卯月', 'しまむら うづき', '#ec7092', 'Cute・ニュージェネ・笑顔・頑張ります', 'Cu'],
+  ['cg', '中野 有香', 'なかの ゆか', '#cb78a6', 'Cute・空手・押忍にゃん・メロウイエロー', 'Cu'],
+  ['cg', '水本 ゆかり', 'みずもと ゆかり', '#e8a2b8', 'Cute・フルート・お嬢様・メロウイエロー', 'Cu'],
+  ['cg', '椎名 法子', 'しいな のりこ', '#e94e77', 'Cute・ドーナツ大好き・メロウイエロー', 'Cu'],
+  ['cg', '今井 加奈', 'いまい かな', '#f48fb1', 'Cute・メモ帳・一生懸命', 'Cu'],
+  ['cg', '持田 亜里沙', 'もちだ ありさ', '#f472b6', 'Cute・保育園の先生・うさこちゃん', 'Cu'],
+  ['cg', '三村 かな子', 'みむら かなこ', '#f49ac1', 'Cute・お菓子作り・ふわふわ・キャンディアイランド', 'Cu'],
+  ['cg', '奥山 沙織', 'おくやま さおり', '#f06292', 'Cute・秋田出身・三つ編みメガネ', 'Cu'],
+  ['cg', '間中 美里', 'まなか みさと', '#f48fb1', 'Cute・旅行大好き・お姉さん', 'Cu'],
+  ['cg', '小日向 美穂', 'こひなた みほ', '#c92a3e', 'Cute・熊本出身・照れ屋・P.C.S', 'Cu'],
+  ['cg', '緒方 智絵里', 'おがた ちえり', '#69b64c', 'Cute・四つ葉のクローバー・気弱', 'Cu'],
+  ['cg', '五十嵐 響子', 'いがらし きょうこ', '#f16278', 'Cute・家事万能・お嫁さんにしたい・P.C.S', 'Cu'],
+  ['cg', '柳瀬 美由紀', 'やなせ みゆき', '#f48fb1', 'Cute・北海道出身・ぬいぐるみ好き', 'Cu'],
+  ['cg', '櫻井 桃華', 'さくらい ももか', '#ef93b6', 'Cute・お嬢様・ちゃま・薔薇', 'Cu'],
+  ['cg', '江上 椿', 'えがみ つばき', '#ec407a', 'Cute・カメラ・写真撮影', 'Cu'],
+  ['cg', '長富 蓮実', 'ながとみ はすみ', '#f06292', 'Cute・80年代アイドル憧れ・レトロ', 'Cu'],
+  ['cg', '横山 千佳', 'よこやま ちか', '#f472b6', 'Cute・魔法少女・9歳', 'Cu'],
+  ['cg', '関 裕美', 'せき ひろみ', '#f8b5c4', 'Cute・手作りアクセサリー・GBNS', 'Cu'],
+  ['cg', '太田 優', 'おおた ゆう', '#f48fb1', 'Cute・トリマー・犬大好き', 'Cu'],
+  ['cg', '棟方 愛海', 'むなかた あつみ', '#e91e63', 'Cute・山登り・お山大好き', 'Cu'],
+  ['cg', '藤本 里奈', 'ふじもと りな', '#8d6e63', 'Cute・ギャル・バイク・りなぽよ', 'Cu'],
+  ['cg', '大原 みちる', 'おおはら みちる', '#ffb74d', 'Cute・パン大好き・もぐもぐ', 'Cu'],
+  ['cg', '遊佐 こずえ', 'ゆさ こずえ', '#f7b5d0', 'Cute・ひらがな喋り・天才肌・11歳', 'Cu'],
+  ['cg', '大沼 くるみ', 'おおぬま くるみ', '#f472b6', 'Cute・泣き虫・13歳', 'Cu'],
+  ['cg', '一ノ瀬 志希', 'いちのせ しき', '#a01b50', 'Cute・天才化学者・にゃはっ・レイジーレイジー', 'Cu'],
+  ['cg', '前川 みく', 'まえかわ みく', '#ca113a', 'Cute・猫耳・魚苦手・アスタリスク', 'Cu'],
+  ['cg', '赤西 瑛梨華', 'あかにし えりか', '#ec407a', 'Cute・お笑い好き・ツッコミ担当', 'Cu'],
+  ['cg', '松原 早耶', 'まつばら さや', '#f48fb1', 'Cute・おしゃれ・雑誌モデル憧れ', 'Cu'],
+  ['cg', '相原 雪乃', 'あいはら ゆきの', '#f472b6', 'Cute・紅茶・おっとりお嬢様', 'Cu'],
+  ['cg', '宮本 フレデリカ', 'みやもと ふれでりか', '#eb6ea5', 'Cute・パリ出身・マイペース・レイジーレイジー', 'Cu'],
+  ['cg', '小早川 紗枝', 'こばやかわ さえ', '#ea609e', 'Cute・京美人・はんなり・羽衣小町', 'Cu'],
+  ['cg', '西園寺 琴歌', 'さいおんじ ことか', '#f48fb1', 'Cute・お嬢様・縦ロール', 'Cu'],
+  ['cg', '双葉 杏', 'ふたば あんず', '#f19ec2', 'Cute・働いたら負け・飴・あんきら', 'Cu'],
+  ['cg', '楊 菲菲', 'やお ふぇいふぇい', '#e91e63', 'Cute・香港出身・中華料理・語尾アル', 'Cu'],
+  ['cg', '桃井 あずき', 'ももい あずき', '#f06292', 'Cute・岡山出身・きびだんご・フリルドスクエア', 'Cu'],
+  ['cg', '涼宮 星花', 'すずみや せいか', '#f48fb1', 'Cute・お嬢様・バイオリン', 'Cu'],
+  ['cg', '月宮 雅', 'つきみや みやび', '#ec407a', 'Cute・和風ギャル・おしゃれ', 'Cu'],
+  ['cg', '兵藤 レナ', 'ひょうどう れな', '#ad1457', 'Cute・ディーラー・カジノ・27歳', 'Cu'],
+  ['cg', '道明寺 歌鈴', 'どうみょうじ かりん', '#e60026', 'Cute・巫女・ドジっ子・インディゴベル', 'Cu'],
+  ['cg', '柳 清良', 'やなぎ きよら', '#f06292', 'Cute・元看護師・優しいお姉さん', 'Cu'],
+  ['cg', '井村 雪菜', 'いむら せつな', '#f472b6', 'Cute・メイクアップ・コスメ好き', 'Cu'],
+  ['cg', '日下部 若葉', 'くさかべ わかば', '#81c784', 'Cute・20歳だけど小柄・148cm', 'Cu'],
+  ['cg', '榊原 里美', 'さかきばら さとみ', '#f48fb1', 'Cute・甘いもの大好き・ふんわり', 'Cu'],
+  ['cg', '輿水 幸子', 'こしみず さちこ', '#cca6c8', 'Cute・カワイイボク・ドヤ顔・142', 'Cu'],
+  ['cg', '安斎 都', 'あんざい みやこ', '#c82034', 'Cute・名探偵・虫眼鏡', 'Cu'],
+  ['cg', '浅野 風花', 'あさの ふうか', '#f06292', 'Cute・小説執筆・メガネ文学女子', 'Cu'],
+  ['cg', '大西 由里子', 'おおにし ゆりこ', '#ec407a', 'Cute・妄想大好き・同人誌', 'Cu'],
+  ['cg', '安部 菜々', 'あべ なな', '#ef426f', 'Cute・永遠の17歳・ウサミン星', 'Cu'],
+  ['cg', '工藤 忍', 'くどう しのぶ', '#f06292', 'Cute・青森出身・フリルドスクエア', 'Cu'],
+  ['cg', '栗原 ネネ', 'くりはら ねね', '#f472b6', 'Cute・妹想い・家庭的', 'Cu'],
+  ['cg', '古賀 小春', 'こが こはる', '#f48fb1', 'Cute・イグアナのヒョウくん・お姫様', 'Cu'],
+  ['cg', 'クラリス', 'くらりす', '#ce93d8', 'Cute・シスター・修道女・穏やか', 'Cu'],
+  ['cg', '佐久間 まゆ', 'さくま まゆ', '#d1197b', 'Cute・赤いリボン・一途・エヴリデイドリーム', 'Cu'],
+  ['cg', '村松 さくら', 'むらまつ さくら', '#f48fb1', 'Cute・ニューウェーブ・ピンク担当', 'Cu'],
+  ['cg', '白菊 ほたる', 'しらぎく ほたる', '#c95e8b', 'Cute・不幸体質・前向き・GBNS', 'Cu'],
+  ['cg', '早坂 美玲', 'はやさか みれい', '#e60033', 'Cute・眼帯・ギザ歯・爪・インディヴィジュアルズ', 'Cu'],
+  ['cg', '有浦 柑奈', 'ありうら かんな', '#ff8a65', 'Cute・ラブ＆ピース・ギター・ヒッピー風', 'Cu'],
+  ['cg', '乙倉 悠貴', 'おとくら ゆうき', '#f398c0', 'Cute・陸上・164cm・追い風', 'Cu'],
+  ['cg', '原田 美世', 'はらだ みよ', '#e53935', 'Cute・車・整備大好き・レーサー', 'Cu'],
+  ['cg', '丹羽 仁美', 'にわ ひとみ', '#d32f2f', 'Cute・戦国武将好き・名古屋出身', 'Cu'],
+  ['cg', '辻野 あかり', 'つじの あかり', '#e53935', 'Cute・山形りんご・たべるんご・ユニクス', 'Cu'],
+  ['cg', '黒埼 ちとせ', 'くろさき ちとせ', '#b71c1c', 'Cute・吸血鬼風・お嬢様・VelvetRose', 'Cu'],
+  ['cg', '白雪 千夜', 'しらゆき ちよ', '#90a4ae', 'Cute・ちとせの従者・クール・VelvetRose', 'Cu'],
+  ['cg', '池袋 晶葉', 'いけぶくろ あきは', '#ef5350', 'Cute・天才科学者・ロボ制作', 'Cu'],
+  ['cg', '福山 舞', 'ふくやま まい', '#f48fb1', 'Cute・一輪車・10歳・元気', 'Cu'],
+
+  // ==================== シンデレラガールズ Cool (65名) ====================
+  ['cg', '渋谷 凛', 'しぶや りん', '#1c90cd', 'Cool・ニュージェネ・花屋・蒼の系譜', 'Co'],
+  ['cg', '黒川 千秋', 'くろかわ ちあき', '#1e88e5', 'Cool・プライド高い努力家・北海道出身', 'Co'],
+  ['cg', '松本 沙理奈', 'まつもと さりな', '#0288d1', 'Cool・セクシーお姉さん・ブルーナポレオン', 'Co'],
+  ['cg', '桐野 アヤ', 'きりの あや', '#1565c0', 'Cool・格闘技好き・ストイック', 'Co'],
+  ['cg', '高橋 礼子', 'たかはし れいこ', '#283593', 'Cool・31歳・大人の色気・お酒好き', 'Co'],
+  ['cg', '相川 千夏', 'あいかわ ちなつ', '#3949ab', 'Cool・カフェ読書・23歳', 'Co'],
+  ['cg', '川島 瑞樹', 'かわしま みずき', '#3f6ab7', 'Cool・元アナウンサー・28歳・わかるわ', 'Co'],
+  ['cg', '神谷 奈緒', 'かみや なお', '#8b74b8', 'Cool・トライアドプリムス・ツンデレ・虹色橋', 'Co'],
+  ['cg', '上条 春菜', 'かみじょう はるな', '#5c92cf', 'Cool・眼鏡・猫・ブルーナポレオン', 'Co'],
+  ['cg', '荒木 比奈', 'あらき ひな', '#80c269', 'Cool・漫画家・メガネ・ブルーナポレオン', 'Co'],
+  ['cg', '東郷 あい', 'とうごう あい', '#1e88e5', 'Cool・サックス・イケメン女子', 'Co'],
+  ['cg', '多田 李衣菜', 'ただ りいな', '#006bb6', 'Cool・ロック・ヘッドホン・アスタリスク', 'Co'],
+  ['cg', '瀬名 詩織', 'せな しおり', '#4fc3f7', 'Cool・海が好き・沖縄出身', 'Co'],
+  ['cg', '綾瀬 穂乃香', 'あやせ ほのか', '#5c6bc0', 'Cool・バレエ・ぴにゃこら太好き・フリルドスクエア', 'Co'],
+  ['cg', '佐城 雪美', 'さじょう ゆきみ', '#1a237e', 'Cool・黒猫ペロ・寡黙・10歳', 'Co'],
+  ['cg', '篠原 礼', 'しのはら れい', '#3949ab', 'Cool・27歳・大人のお姉さん', 'Co'],
+  ['cg', 'ケイト', 'けいと', '#42a5f5', 'Cool・イギリス出身・日本文化好き', 'Co'],
+  ['cg', '水野 翠', 'みずの みどり', '#00897b', 'Cool・弓道・凛とした大和撫子', 'Co'],
+  ['cg', '古澤 頼子', 'ふるさわ よりこ', '#5e35b1', 'Cool・美術館巡り・知的な眼鏡', 'Co'],
+  ['cg', '橘 ありす', 'たちばな ありす', '#5881c1', 'Cool・いちご・橘です・12歳', 'Co'],
+  ['cg', '鷺沢 文香', 'さぎさわ ふみか', '#6388c5', 'Cool・文学少女・本屋・ブライトメモリーズ', 'Co'],
+  ['cg', '白坂 小梅', 'しらさか こうめ', '#aac5e2', 'Cool・ホラー好き・右目隠れ・142', 'Co'],
+  ['cg', '岸部 彩華', 'きしべ あやか', '#29b6f6', 'Cool・エステ・美意識高いギャル', 'Co'],
+  ['cg', '氏家 むつみ', 'うじいえ むつみ', '#0277bd', 'Cool・冒険小説好き・13歳', 'Co'],
+  ['cg', '西川 保奈美', 'にしかわ ほなみ', '#3949ab', 'Cool・オペラ・声楽', 'Co'],
+  ['cg', '成宮 由愛', 'なるみや ゆめ', '#64b5f6', 'Cool・水彩画・おっとり13歳', 'Co'],
+  ['cg', '藤居 朋', 'ふじい とも', '#26c6da', 'Cool・占い大好き・ラッキーアイテム', 'Co'],
+  ['cg', '塩見 周子', 'しおみ しゅうこ', '#94a3b8', 'Cool・京都の和菓子屋・銀髪・羽衣小町', 'Co'],
+  ['cg', '脇山 珠美', 'わきやま たまみ', '#3a68b2', 'Cool・剣道・145cm・インディゴベル', 'Co'],
+  ['cg', '岡崎 泰葉', 'おかざき やすは', '#4dd0e1', 'Cool・元子役・ドール・GBNS', 'Co'],
+  ['cg', '速水 奏', 'はやみ かなで', '#0d47a1', 'Cool・ミステリアス・17歳・Lipps', 'Co'],
+  ['cg', '大石 泉', 'おおいし いずみ', '#1976d2', 'Cool・ニューウェーブ・プログラミング・青担当', 'Co'],
+  ['cg', '松尾 千鶴', 'まつお ちづる', '#5c6bc0', 'Cool・書道・真面目・GBNS', 'Co'],
+  ['cg', '森久保 乃々', 'もりくぼ のの', '#97d3e3', 'Cool・むーりぃー・机の下・インディヴィジュアルズ', 'Co'],
+  ['cg', 'アナスタシア', 'あなすたしあ', '#a6c8e0', 'Cool・ロシアハーフ・アーニャ・ラブライカ', 'Co', ['アーニャ']],
+  ['cg', '神崎 蘭子', 'かんざき らんこ', '#7e3188', 'Cool・闇に飲まれよ・熊本弁・Rosenburg Engel', 'Co'],
+  ['cg', '伊集院 惠', 'いじゅういん めぐみ', '#283593', 'Cool・一人旅・21歳', 'Co'],
+  ['cg', '柊 志乃', 'ひいらぎ しの', '#6a1b9a', 'Cool・ワイン大好き・31歳', 'Co'],
+  ['cg', '北条 加蓮', 'ほうじょう かれん', '#38b4e6', 'Cool・トライアドプリムス・ポテト・薄荷', 'Co'],
+  ['cg', '高垣 楓', 'たかがき かえで', '#47a69c', 'Cool・オッドアイ・ダジャレ・お酒・こいかぜ', 'Co'],
+  ['cg', '藤原 肇', 'ふじわら はじめ', '#7379ae', 'Cool・陶芸・岡山出身・山紫水明', 'Co'],
+  ['cg', '新田 美波', 'にった みなみ', '#6bc4e8', 'Cool・ラクロス・お姉さん・ラブライカ', 'Co'],
+  ['cg', '水木 聖來', 'みずき せいら', '#0288d1', 'Cool・ストリートダンス・愛犬・ブルーナポレオン', 'Co'],
+  ['cg', 'ヘレン', 'へれん', '#1565c0', 'Cool・世界レベル・24歳', 'Co'],
+  ['cg', '三船 美優', 'みふね みゆ', '#009e96', 'Cool・26歳・癒やし系・あわわ', 'Co'],
+  ['cg', '服部 瞳子', 'はっとり とうこ', '#3949ab', 'Cool・元モデル・25歳', 'Co'],
+  ['cg', '木場 真奈美', 'きば まなみ', '#1a237e', 'Cool・25歳・頼れる姐御肌', 'Co'],
+  ['cg', '財前 時子', 'ざいぜん ときこ', '#4a148c', 'Cool・時子様・女王様・豚扱い', 'Co'],
+  ['cg', '小室 千奈美', 'こむろ ちなみ', '#1e88e5', 'Cool・スタイリッシュ・ショートカット', 'Co'],
+  ['cg', '高峯 のあ', 'たかみね のあ', '#5e35b1', 'Cool・無口で神秘的・24歳', 'Co'],
+  ['cg', '二宮 飛鳥', 'にのみや あすか', '#5c2d91', 'Cool・ボクっ娘・中二病・ダークイルミネイト', 'Co'],
+  ['cg', '佐々木 千枝', 'ささき ちえ', '#0068b7', 'Cool・裁縫・11歳・ブルーナポレオン', 'Co'],
+  ['cg', '梅木 音葉', 'うめき おとは', '#00838f', 'Cool・絶対音感・森林浴・19歳', 'Co'],
+  ['cg', '和久井 留美', 'わくい るみ', '#283593', 'Cool・元秘書・26歳', 'Co'],
+  ['cg', '吉岡 沙紀', 'よしおか さき', '#0277bd', 'Cool・ストリートアート・グラフィティ', 'Co'],
+  ['cg', '松永 涼', 'まつなが りょう', '#1a237e', 'Cool・ロックボーカル・炎陣', 'Co'],
+  ['cg', '小関 麗奈', 'こせき れいな', '#5e35b1', 'Cool・自称悪役・レイナサマ', 'Co'],
+  ['cg', '大和 亜季', 'やまと あき', '#2e7d32', 'Cool・軍曹・サバゲー・炎陣', 'Co'],
+  ['cg', '結城 晴', 'ゆうき はる', '#42a5f5', 'Cool・サッカー・男勝り・ビートシューター', 'Co'],
+  ['cg', '鷹富士 茄子', 'たかふじ かこ', '#5c307d', 'Cool・幸運の女神・初夢・山紫水明', 'Co'],
+  ['cg', '砂塚 あきら', 'すなづか あきら', '#78909c', 'Cool・ストリーマー・ギザ歯・ユニクス', 'Co'],
+  ['cg', '久川 颯', 'ひさかわ はやて', '#4dd0e1', 'Cool・双子の妹・おしゃれ・miroir', 'Co'],
+  ['cg', '望月 聖', 'もちづき ひじり', '#38bdf8', 'Cool・聖歌・天使の歌声', 'Co'],
+  ['cg', '浅利 七海', 'あさり ななみ', '#00acc1', 'Cool・おさかな・青森出身・れっつごー', 'Co'],
+  ['cg', '八神 マキノ', 'やがみ まきの', '#1565c0', 'Cool・情報分析・メガネ・スパイ風', 'Co'],
+
+  // ==================== シンデレラガールズ Passion (60名) ====================
+  ['cg', '本田 未央', 'ほんだ みお', '#f5ad3b', 'Passion・ニュージェネ・ちゃんみお・太陽', 'Pa'],
+  ['cg', '高森 藍子', 'たかもり あいこ', '#84cc16', 'Passion・ゆるふわ・散歩・カメラ・ポジパ', 'Pa'],
+  ['cg', '並木 芽衣子', 'なみき めいこ', '#ff9800', 'Passion・旅好き・22歳', 'Pa'],
+  ['cg', '龍崎 薫', 'りゅうざき かおる', '#f8b500', 'Passion・せんせぇ・ひまわり・9歳', 'Pa'],
+  ['cg', '大槻 唯', 'おおつき ゆい', '#eab308', 'Passion・ギャル・キャンディ・Radio Happy', 'Pa'],
+  ['cg', '姫川 友紀', 'ひめかわ ゆき', '#e95295', 'Passion・野球大好き・ビール・20歳', 'Pa'],
+  ['cg', '喜多見 柚', 'きたみ ゆず', '#eab308', 'Passion・バドミントン・フリルドスクエア', 'Pa'],
+  ['cg', '上田 鈴帆', 'うえだ すずほ', '#eab308', 'Passion・着ぐるみ・福岡出身', 'Pa'],
+  ['cg', '海老原 菜帆', 'えびはら なほ', '#ffb300', 'Passion・和菓子大好き・ふくよか', 'Pa'],
+  ['cg', '及川 雫', 'おいかわ しずく', '#ffa726', 'Passion・実家が牧場・牛乳・セクシーギルティ', 'Pa'],
+  ['cg', '片桐 早苗', 'かたぎり さなえ', '#e94e24', 'Passion・元警官・28歳・セクシーギルティ', 'Pa'],
+  ['cg', '堀 裕子', 'ほり ゆうこ', '#e88a1a', 'Passion・ムンッ！・サイキック・セクシーギルティ', 'Pa'],
+  ['cg', '西島 櫂', 'にしじま かい', '#ff8f00', 'Passion・水泳・元気なスポーツ少女', 'Pa'],
+  ['cg', '的場 梨沙', 'まとば りさ', '#e6005c', 'Passion・パパ大好き・12歳・ビートシューター', 'Pa'],
+  ['cg', 'ナターリア', 'なたーりあ', '#ff7043', 'Passion・ブラジル出身・寿司好き・ソルカマル', 'Pa'],
+  ['cg', '相馬 夏美', 'そうま なつみ', '#ffa000', 'Passion・ランニング・25歳', 'Pa'],
+  ['cg', '槙原 志保', 'まきはら しほ', '#ffb300', 'Passion・ウェイトレス・カフェ店員', 'Pa'],
+  ['cg', '向井 拓海', 'むかい たくみ', '#d84315', 'Passion・元レディース総長・炎陣', 'Pa'],
+  ['cg', '市原 仁奈', 'いちはら にな', '#eab308', 'Passion・着ぐるみ・9歳・ごぜーます', 'Pa'],
+  ['cg', '喜多 日菜子', 'きた ひなこ', '#f8c600', 'Passion・むふふ・妄想王子様・ドリームアウェイ', 'Pa'],
+  ['cg', '北川 真尋', 'きたがわ まひろ', '#ff9100', 'Passion・陸上・元気いっぱい', 'Pa'],
+  ['cg', 'メアリー・コクラン', 'めありーこくらん', '#eab308', 'Passion・サンフランシスコ出身・11歳・レディ', 'Pa', ['メアリー']],
+  ['cg', '小松 伊吹', 'こまつ いぶき', '#ff7043', 'Passion・ストリートダンス・19歳', 'Pa'],
+  ['cg', '三好 紗南', 'みよし さな', '#ff8f00', 'Passion・ゲーマー・14歳', 'Pa'],
+  ['cg', 'キャシー・グラハム', 'きゃしーぐらはむ', '#ffb300', 'Passion・ニューヨーク出身・コメディ', 'Pa', ['キャシー']],
+  ['cg', '杉坂 海', 'すぎさか うみ', '#ff9800', 'Passion・山口出身・サーフィン', 'Pa'],
+  ['cg', '愛野 渚', 'あいの なぎさ', '#ffa000', 'Passion・バスケットボール・18歳', 'Pa'],
+  ['cg', '真鍋 いつき', 'まなべ いつき', '#ff8f00', 'Passion・エクササイズ・22歳', 'Pa'],
+  ['cg', '沢田 麻理菜', 'さわだ まりな', '#ff9800', 'Passion・サーフィン・26歳', 'Pa'],
+  ['cg', '矢口 美羽', 'やぐち みう', '#ffb74d', 'Passion・友達100人・14歳', 'Pa'],
+  ['cg', '赤城 みりあ', 'あかぎ みりあ', '#f6be00', 'Passion・11歳・おしゃま・凸凹スピードスター', 'Pa'],
+  ['cg', '若林 智香', 'わかばやし ともか', '#eab308', 'Passion・チアリーディング・17歳', 'Pa'],
+  ['cg', '城ヶ崎 美嘉', 'じょうがさき みか', '#ff9e1b', 'Passion・カリスマJKギャル・姉・Lipps', 'Pa'],
+  ['cg', '城ヶ崎 莉嘉', 'じょうがさき りか', '#f6c700', 'Passion・カリスマJC・妹・カブトムシ', 'Pa'],
+  ['cg', '野々村 そら', 'ののむら そら', '#eab308', 'Passion・スマイル・15歳', 'Pa'],
+  ['cg', '浜川 愛結奈', 'はまかわ あゆな', '#ff8f00', 'Passion・乗馬・カウガール・22歳', 'Pa'],
+  ['cg', '仙崎 恵磨', 'せんざき えま', '#ff6f00', 'Passion・ハスキーボイス・21歳', 'Pa'],
+  ['cg', '日野 茜', 'ひの あかね', '#e95420', 'Passion・ボンバー！・ラグビー・ポジパ', 'Pa'],
+  ['cg', '諸星 きらり', 'もろぼし きらり', '#f8c600', 'Passion・186.2cm・はぴはぴ・あんきら', 'Pa'],
+  ['cg', '十時 愛梨', 'ととき あいり', '#e94e65', 'Passion・初代シンデレラガール・暑がり', 'Pa'],
+  ['cg', '斉藤 洋子', 'さいとう ようこ', '#ffa726', 'Passion・健康第一・20歳', 'Pa'],
+  ['cg', '木村 夏樹', 'きむら なつき', '#455a64', 'Passion・ロック・バイク・炎陣', 'Pa'],
+  ['cg', '松山 久美子', 'まつやま くみこ', '#ffb300', 'Passion・ピアノ・21歳', 'Pa'],
+  ['cg', '冴島 清美', 'さえじま きよみ', '#ff8f00', 'Passion・風紀委員・メガネ', 'Pa'],
+  ['cg', '佐藤 心', 'さとう しん', '#e94787', 'Passion・しゅがは・26歳・はぁと', 'Pa'],
+  ['cg', '南条 光', 'なんじょう ひかる', '#e53935', 'Passion・特撮ヒーロー・14歳', 'Pa'],
+  ['cg', '浜口 あやめ', 'はまぐち あやめ', '#4b2d7f', 'Passion・忍者・ござる・インディゴベル', 'Pa'],
+  ['cg', '首藤 葵', 'しゅとう あおい', '#ffb300', 'Passion・大分出身・郷土料理・13歳', 'Pa'],
+  ['cg', '衛藤 美紗希', 'えとう みさき', '#ffa000', 'Passion・女子力・ショッピング・22歳', 'Pa'],
+  ['cg', '星 輝子', 'ほし しょうこ', '#a81c42', 'Passion・キノコ・ヒャッハー・142', 'Pa'],
+  ['cg', '相葉 夕美', 'あいば ゆみ', '#84cc16', 'Passion・お花屋さん・ガーデニング・ミツボシ', 'Pa'],
+  ['cg', '村上 巴', 'むらかみ ともえ', '#d32f2f', 'Passion・演歌・広島出身・お嬢', 'Pa'],
+  ['cg', '土屋 亜子', 'つちや あこ', '#ffb300', 'Passion・ニューウェーブ・貯金・黄色担当', 'Pa'],
+  ['cg', '難波 笑美', 'なんば えみ', '#ff6d00', 'Passion・大阪出身・お笑い・たこ焼き', 'Pa'],
+  ['cg', '依田 芳乃', 'よりた よしの', '#c7b897', 'Passion・そなた・ほら貝・山紫水明', 'Pa'],
+  ['cg', '夢見 りあむ', 'ゆめみ りあむ', '#f48fb1', 'Passion・やむ・炎上系・ユニクス', 'Pa'],
+  ['cg', '久川 凪', 'ひさかわ なぎ', '#f48fb1', 'Passion・双子の姉・はーい・miroir', 'Pa'],
+  ['cg', 'イヴ・サンタクロース', 'いヴさんたくろーす', '#e53935', 'Passion・サンタクロース・ブリッツェン', 'Pa', ['イヴ']],
+  ['cg', 'ライラ', 'らいら', '#4db6ac', 'Passion・ドバイ出身・アイス大好き・ソルカマル', 'Pa'],
+  ['cg', '星 花', 'ほし はな', '#ffb74d', 'Passion・モバマス初期登場アイドル', 'Pa'],
+
+  // ==================== ミリオンライブ！ シアター組 (39名) ====================
+  ['ml', '春日 未来', 'かすが みらい', '#ea5b76', 'Princess・でへへ・髪留め'],
+  ['ml', '最上 静香', 'もがみ しずか', '#6495cf', 'Fairy・うどん・真面目'],
+  ['ml', '伊吹 翼', 'いぶき つばさ', '#eab308', 'Angel・自由奔放・天才'],
+  ['ml', '田中 琴葉', 'たなか ことは', '#92cfbb', 'Princess・委員長・フェンシング'],
+  ['ml', '島原 エレナ', 'しまばら えれな', '#9bce92', 'Angel・ブラジル出身・サンバ'],
+  ['ml', '佐竹 美奈子', 'さたけ みなこ', '#58a6dc', 'Princess・中華料理屋・大盛り'],
+  ['ml', '所 恵美', 'ところ めぐみ', '#454341', 'Fairy・友達思い・ギャル風'],
+  ['ml', '徳川 まつり', 'とくがわ まつり', '#5abfb7', 'Princess・ほ？・マシュマロ・姫'],
+  ['ml', '箱崎 星梨花', 'はこざき せりか', '#ed90ba', 'Angel・箱入り娘・パパ'],
+  ['ml', '野々原 茜', 'ののはら あかね', '#eb613f', 'Angel・茜ちゃん人形・プリン'],
+  ['ml', '望月 杏奈', 'もちづき あんな', '#7e6ca8', 'Angel・ゲーム・ON/OFF切替'],
+  ['ml', 'ロコ', 'ろこ', '#eab308', 'Fairy・ロコナイズ・アート（伴田路子）', '', ['伴田路子', 'はんだろこ']],
+  ['ml', '七尾 百合子', 'ななお ゆりこ', '#c7b83c', 'Princess・読書好き・妄想'],
+  ['ml', '高山 紗代子', 'たかやま さよこ', '#7f6575', 'Princess・熱血・メガネ'],
+  ['ml', '松田 亜利沙', 'まつだ ありさ', '#b54461', 'Princess・アイドルオタク・カメラ'],
+  ['ml', '高坂 海美', 'こうさか うみ', '#e9739b', 'Princess・バレエ・元気いっぱい'],
+  ['ml', '中谷 育', 'なかたに いく', '#eab308', 'Princess・10歳・大人になりたい'],
+  ['ml', '天空橋 朋花', 'てんくうばし ともか', '#67e8f9', 'Fairy・聖母・子豚ちゃん'],
+  ['ml', 'エミリー スチュアート', 'えみりー すちゅあーと', '#554171', 'Princess・大和撫子志望・イギリス出身', '', ['エミリー']],
+  ['ml', '北沢 志保', 'きたざわ しほ', '#afa690', 'Fairy・ストイック・絵本'],
+  ['ml', '舞浜 歩', 'まいはま あゆむ', '#e25a9b', 'Fairy・ダンス・アメリカ帰り'],
+  ['ml', '木下 ひなた', 'きのした ひなた', '#d1342c', 'Angel・北海道出身・りんご'],
+  ['ml', '矢吹 可奈', 'やぶき かな', '#f5ad3b', 'Princess・歌うことが大好き・音痴克服'],
+  ['ml', '横山 奈緒', 'よこやま なお', '#788bc5', 'Princess・大阪出身・ツッコミ'],
+  ['ml', '二階堂 千鶴', 'にかいどう ちづる', '#f19557', 'Fairy・セレブ風・コロッケ'],
+  ['ml', '馬場 このみ', 'ばば このみ', '#f1becb', 'Angel・24歳最年長・セクシー希望'],
+  ['ml', '大神 環', 'おおがみ たまき', '#ee762e', 'Angel・おやぶん・探検'],
+  ['ml', '豊川 風花', 'とよかわ ふうか', '#7278a8', 'Angel・元看護師・清楚派希望'],
+  ['ml', '宮尾 美也', 'みやお みや', '#d7a96b', 'Angel・マイペース・将棋'],
+  ['ml', '福田 のり子', 'ふくだ のりこ', '#eab308', 'Princess・プロレス好き・バイク'],
+  ['ml', '真壁 瑞希', 'まかべ みずき', '#99b7dc', 'Fairy・手品・ポーカーフェイス'],
+  ['ml', '篠宮 可憐', 'しのみや かれん', '#b63b40', 'Angel・気弱・アロマ'],
+  ['ml', '百瀬 莉緒', 'ももせ りお', '#f19591', 'Fairy・モテたいお姉さん・ヨガ'],
+  ['ml', '永吉 昴', 'ながよし すばる', '#aeb49c', 'Fairy・野球少女・兄が4人'],
+  ['ml', '北上 麗花', 'きたかみ れいか', '#6bb6b0', 'Angel・登山・ぷっぷかぷー'],
+  ['ml', '周防 桃子', 'すおう ももこ', '#efb864', 'Fairy・元子役・踏み台'],
+  ['ml', 'ジュリア', 'じゅりあ', '#d7385f', 'Fairy・ロック・ギター'],
+  ['ml', '白石 紬', 'しらいし つむぎ', '#a78bfa', 'Fairy・金沢出身・着物・早とちり'],
+  ['ml', '桜守 歌織', 'さくらもり かおり', '#274079', 'Angel・音楽教室の先生・乗馬'],
+
+  // ==================== SideM (49名) ====================
+  ['sidem', '天ヶ瀬 冬馬', 'あまがせ とうま', '#f32333', 'Jupiter・カレー・熱いリーダー'],
+  ['sidem', '御手洗 翔太', 'みたらい しょうた', '#94d509', 'Jupiter・アクロバット・末っ子気質'],
+  ['sidem', '伊集院 北斗', 'いじゅういん ほくと', '#1c23aa', 'Jupiter・チャオ☆・ピアノ'],
+  ['sidem', '天道 輝', 'てんどう てる', '#e31c1a', 'DRAMATIC STARS・元弁護士・ダジャレ'],
+  ['sidem', '桜庭 薫', 'さくらば かおる', '#1945ba', 'DRAMATIC STARS・元外科医・クール'],
+  ['sidem', '柏木 翼', 'かしわぎ つばさ', '#3baf29', 'DRAMATIC STARS・元パイロット・大食い'],
+  ['sidem', '都築 圭', 'つづき けい', '#c5a6e2', 'Altessimo・作曲家・天然'],
+  ['sidem', '神楽 麗', 'かぐら れい', '#3d50ac', 'Altessimo・ヴァイオリニスト・ツンデレ'],
+  ['sidem', '鷹城 恭二', 'たかじょう きょうじ', '#6ac4e9', 'Beit・元コンビニ店員・御曹司'],
+  ['sidem', 'ピエール', 'ぴえーる', '#8bdc65', 'Beit・着ぐるみバイト・王子様'],
+  ['sidem', '渡辺 みのり', 'わたなべ みのり', '#fa90a2', 'Beit・元花屋・アイドルオタク'],
+  ['sidem', '蒼井 悠介', 'あおい ゆうすけ', '#eab308', 'W・双子の兄・元サッカー選手'],
+  ['sidem', '蒼井 享介', 'あおい きょうすけ', '#23cd7a', 'W・双子の弟・元サッカー選手'],
+  ['sidem', '握野 英雄', 'あくの ひでお', '#57b3e5', 'FRAME・元警察官・コワモテ'],
+  ['sidem', '木村 龍', 'きむら りゅう', '#ee7220', 'FRAME・元消防士・不運体質'],
+  ['sidem', '信玄 誠司', 'しんげん せいじ', '#78853a', 'FRAME・元自衛官・筋肉・姪っ子'],
+  ['sidem', '華村 翔真', 'はなむら しょうま', '#7664a0', '彩・元歌舞伎役者・オネエ言葉'],
+  ['sidem', '猫柳 キリオ', 'ねこやなぎ きりお', '#f7bd05', '彩・元落語家・にゃんす'],
+  ['sidem', '清澄 九郎', 'きよすみ くろう', '#79a5df', '彩・元茶道家・真面目'],
+  ['sidem', '秋山 隼人', 'あきやま はやと', '#fe6b02', 'High×Joker・ギター・モテたい'],
+  ['sidem', '冬美 旬', 'ふゆみ じゅん', '#184589', 'High×Joker・キーボード・クール'],
+  ['sidem', '榊 夏来', 'さかき なつき', '#24cad2', 'High×Joker・ベース・無口'],
+  ['sidem', '若里 春名', 'わかざと はるな', '#71d448', 'High×Joker・ドラム・ドーナツ'],
+  ['sidem', '伊瀬谷 四季', 'いせや しき', '#f125c1', 'High×Joker・ボーカル・メガシャキ'],
+  ['sidem', '紅井 朱雀', 'あかい すざく', '#e63c2e', '神速一魂・ヤンキー・にゃこ'],
+  ['sidem', '黒野 玄武', 'くろの げんぶ', '#0f0c9f', '神速一魂・インテリヤンキー・眼鏡'],
+  ['sidem', '神谷 幸広', 'かみや ゆきひろ', '#f09079', 'Café Parade・オーナー・迷子'],
+  ['sidem', '東雲 荘一郎', 'しののめ そういちろう', '#02946c', 'Café Parade・パティシエ・あんこ苦手'],
+  ['sidem', 'アスラン=BBⅡ世', 'あすらんべるぜびゅーとにせい', '#606cb2', 'Café Parade・シェフ・サタン', '', ['アスラン', 'アスランベルゼビュート2世']],
+  ['sidem', '卯月 巻緒', 'うづき まきお', '#f8c559', 'Café Parade・ケーキ大好き'],
+  ['sidem', '水嶋 咲', 'みずしま さき', '#fa7eb4', 'Café Parade・パピッと・かわいい'],
+  ['sidem', '大河 タケル', 'たいが たける', '#0e0c9f', 'THE 虎牙道・元プロボクサー'],
+  ['sidem', '円城寺 道流', 'えんじょうじ みちる', '#ca9111', 'THE 虎牙道・ラーメン屋・元柔道家'],
+  ['sidem', '牙崎 漣', 'きざき れん', '#ac162a', 'THE 虎牙道・拳法家・最強'],
+  ['sidem', '岡村 直央', 'おかむら なお', '#1f1451', 'もふもふえん・元子役・てへぺろ'],
+  ['sidem', '橘 志狼', 'たちばな しろう', '#d13037', 'もふもふえん・オオカミ・熱血小学生'],
+  ['sidem', '姫野 かのん', 'ひめの かのん', '#f7b5c4', 'もふもふえん・かわいいもの大好き'],
+  ['sidem', '硲 道夫', 'はざま みちお', '#436ca9', 'S.E.M・元数学教師・情熱'],
+  ['sidem', '舞田 類', 'まいた るい', '#eab308', 'S.E.M・元英語教師・ルー語'],
+  ['sidem', '山下 次郎', 'やました じろう', '#ee7602', 'S.E.M・元化学教師・競馬好き'],
+  ['sidem', '九十九 一希', 'つくも かずき', '#cf9e51', 'F-LAGS・元小説家・眼鏡'],
+  ['sidem', '兜 大吾', 'かぶと だいご', '#e41c1a', 'F-LAGS・六代目・広島弁'],
+  ['sidem', '秋月 涼', 'あきづき りょう', '#70b449', 'F-LAGS・元876プロ・律子のいとこ'],
+  ['sidem', '葛之葉 雨彦', 'くずのは あめひこ', '#111721', 'Legenders・元清掃員・お掃除'],
+  ['sidem', '北村 想楽', 'きたむら そら', '#477525', 'Legenders・元雑貨屋店員・俳句'],
+  ['sidem', '古論 クリス', 'ころん くりす', '#1fc1dd', 'Legenders・元海洋学者・海'],
+  ['sidem', '天峰 秀', 'あまみね しゅう', '#27b4ec', 'C.FIRST・生徒会長・天才'],
+  ['sidem', '花園 百々人', 'はなぞの ももと', '#a2d555', 'C.FIRST・生徒会・プロデューサー好き'],
+  ['sidem', '眉見 鋭心', 'まゆみ えいしん', '#d72638', 'C.FIRST・生徒会・クール'],
+
+  // ==================== シャイニーカラーズ (28名) ====================
+  ['sc', '櫻木 真乃', 'さくらぎ まの', '#ffbad6', 'イルミネーションスターズ・ほわっ・鳩'],
+  ['sc', '風野 灯織', 'かざの ひおり', '#144384', 'イルミネーションスターズ・クール・占い'],
+  ['sc', '八宮 めぐる', 'はちみや めぐる', '#eab308', 'イルミネーションスターズ・金髪・スポーツ万能'],
+  ['sc', '月岡 恋鐘', 'つきおか こがね', '#f84cad', 'アンティーカ・長崎弁・ばり'],
+  ['sc', '田中 摩美々', 'たなか まみみ', '#a846fb', 'アンティーカ・パンキッシュ・めんどくさい'],
+  ['sc', '白瀬 咲耶', 'しらせ さくや', '#006047', 'アンティーカ・王子様・女子校'],
+  ['sc', '三峰 結華', 'みつみね ゆいか', '#3b91c4', 'アンティーカ・メガネ・サブカル'],
+  ['sc', '幽谷 霧子', 'ゆうこく きりこ', '#38bdf8', 'アンティーカ・包帯・さん付け'],
+  ['sc', '小宮 果穂', 'こみや かほ', '#e5461c', '放課後クライマックスガールズ・小学生・特撮'],
+  ['sc', '園田 智代子', 'そのだ ちよこ', '#f93b90', '放課後クライマックスガールズ・チョコアイドル'],
+  ['sc', '西城 樹里', 'さいじょう じゅり', '#eab308', '放課後クライマックスガールズ・金髪ショート・バスケ'],
+  ['sc', '杜野 凛世', 'もりの りんぜ', '#89c3eb', '放課後クライマックスガールズ・大和撫子・プロデューサー様'],
+  ['sc', '有栖川 夏葉', 'ありすがわ なつは', '#90e667', '放課後クライマックスガールズ・お嬢様・筋トレ'],
+  ['sc', '大崎 甘奈', 'おおさき あまな', '#f54275', 'アルストロメリア・双子の妹・ギャル'],
+  ['sc', '大崎 甜花', 'おおさき てんか', '#e75bec', 'アルストロメリア・双子の姉・ゲーム・ナー'],
+  ['sc', '桑山 千雪', 'くわやま ちゆき', '#94a3b8', 'アルストロメリア・お姉さん・雑貨屋'],
+  ['sc', '芹沢 あさひ', 'せりざわ あさひ', '#f30100', 'ストレイライト・天才肌・探究心'],
+  ['sc', '黛 冬優子', 'まゆずみ ふゆこ', '#5ce626', 'ストレイライト・ふゆ・二面性'],
+  ['sc', '和泉 愛依', 'いずみ めい', '#ff00ff', 'ストレイライト・クール装い・実は緊張しい'],
+  ['sc', '浅倉 透', 'あさくら とおる', '#50d0d0', 'ノクチル・自然体・ジャングルジム'],
+  ['sc', '樋口 円香', 'ひぐち まどか', '#be1e3e', 'ノクチル・ミスター・毒舌'],
+  ['sc', '福丸 小糸', 'ふくまる こいと', '#7967c3', 'ノクチル・ぴぇ・努力家'],
+  ['sc', '市川 雛菜', 'いちかわ ひなな', '#eab308', 'ノクチル・やは〜・しあわせ'],
+  ['sc', '七草 にちか', 'ななくさ にちか', '#a5cf4c', 'シーズ・八雲なみ・努力'],
+  ['sc', '緋田 美琴', 'あけた みこと', '#760e10', 'シーズ・ダンス・ストイック'],
+  ['sc', '斑鳩 ルカ', 'いかるが るか', '#24130d', 'コメティック・カミサマ・元ソロ'],
+  ['sc', '鈴木 羽那', 'すずき はな', '#e0b5d3', 'コメティック・岡山出身・天然'],
+  ['sc', '郁田 はるき', 'いくた はるき', '#d97706', 'コメティック・芸術・長野出身'],
+
+  // ==================== 学園アイドルマスター (12名) ====================
+  ['gk', '花海 咲季', 'はなみ さき', '#e41d38', '初星学園・元アスリート・姉'],
+  ['gk', '月村 手毬', 'つきむら てまり', '#4f90dc', '初星学園・元中等部No.1・甘えん坊'],
+  ['gk', '藤田 ことね', 'ふじた ことね', '#eab308', '初星学園・お金好き・かわいい'],
+  ['gk', '有村 麻央', 'ありむら まお', '#a662b8', '初星学園・王子様・寮長'],
+  ['gk', '葛城 リーリヤ', 'かつらぎ りーりや', '#38bdf8', '初星学園・スウェーデン出身・清夏と親友'],
+  ['gk', '倉本 千奈', 'くらもと ちな', '#f37021', '初星学園・お嬢様・補習組'],
+  ['gk', '紫雲 清夏', 'しうん すみか', '#84d959', '初星学園・ギャル・元バレエ'],
+  ['gk', '篠澤 広', 'しのさわ ひろ', '#46c1be', '初星学園・15歳大学生・体力ゼロ'],
+  ['gk', '姫崎 莉波', 'ひめさき りなみ', '#f48fb1', '初星学園・お姉さん・生徒会'],
+  ['gk', '花海 佑芽', 'はなみ うめ', '#eb5b49', '初星学園・咲季の妹・補習組'],
+  ['gk', '秦谷 美鈴', 'はたや みすず', '#7a99cf', '初星学園・マイペース・お昼寝'],
+  ['gk', '十王 星南', 'じゅうおう せな', '#e6b422', '初星学園・生徒会長・一番星']
+];
+
+// =========================================================================
+// 2. 文字列正規化＆データベース構築
+// =========================================================================
+function normalizeText(str) {
+  if (!str) return '';
+  return str
+    .trim()
+    .toLowerCase()
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+    .replace(/[\u30a1-\u30f6]/g, match => String.fromCharCode(match.charCodeAt(0) - 0x60))
+    .replace(/[\s　・=＝\-ー]/g, '');
+}
+
+const IDOLS_DB = RAW_IDOLS.map((item, idx) => {
+  const [brand, kanji, kana, color, hint, attr = '', aliases = []] = item;
+  const kanjiParts = kanji.split(' ');
+  const kanaParts = kana.split(' ');
+  const fullKanji = kanji.replace(/\s+/g, '');
+  const fullKana = kana.replace(/\s+/g, '');
+
+  const strictKeys = new Set([
+    normalizeText(fullKanji),
+    normalizeText(fullKana),
+    ...aliases.map(a => normalizeText(a))
+  ]);
+
+  const easyKeys = new Set([
+    ...strictKeys,
+    normalizeText(kanjiParts[1] || kanjiParts[0]),
+    normalizeText(kanaParts[1] || kanaParts[0])
+  ]);
+
+  return {
+    id: idx + 1,
+    brand,
+    attr,
+    kanjiDisplay: kanji,
+    kanaDisplay: kana,
+    color,
+    hint,
+    strictKeys,
+    easyKeys,
+    solved: false,
+    revealed: false
+  };
+});
+
+// =========================================================================
+// 3. ゲーム状態管理 & サウンド
+// =========================================================================
+let state = {
+  selectedBrand: 'all',
+  cgAttr: 'all',
+  matchMode: 'easy',
+  timerMode: 'countup',
+  hintEnabled: false,
+  hintUsedCount: 0,
+  soundEnabled: true,
+  isPlaying: false,
+  isFinished: false,
+  elapsedSeconds: 0,
+  remainingSeconds: 0,
+  timerInterval: null
+};
+
+let audioCtx = null;
+function playSound(type) {
+  if (!state.soundEnabled) return;
+  try {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) audioCtx = new AudioContextClass();
+    }
+    if (!audioCtx) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    const now = audioCtx.currentTime;
+    if (type === 'hit') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.setValueAtTime(880, now + 0.07);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now);
+      osc.stop(now + 0.24);
+    } else if (type === 'clear') {
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'triangle';
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(freq, now + i * 0.09);
+        g.gain.setValueAtTime(0.14, now + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.45);
+        o.start(now + i * 0.09);
+        o.stop(now + i * 0.09 + 0.45);
+      });
+    }
+  } catch (e) {}
+}
+
+function getActiveIdols() {
+  return IDOLS_DB.filter(idol => {
+    if (state.selectedBrand !== 'all' && idol.brand !== state.selectedBrand) {
+      return false;
+    }
+    if (idol.brand === 'cg' && state.cgAttr !== 'all' && idol.attr !== state.cgAttr) {
+      return false;
+    }
+    return true;
+  });
+}
+
+// =========================================================================
+// 4. UIレンダリング
+// =========================================================================
+function renderBrandButtons() {
+  const container = document.getElementById('brand-selector');
+  const totalAll = IDOLS_DB.filter(i => i.brand !== 'cg' || state.cgAttr === 'all' || i.attr === state.cgAttr).length;
+  const cgTotal = IDOLS_DB.filter(i => i.brand === 'cg' && (state.cgAttr === 'all' || i.attr === state.cgAttr)).length;
+
+  const options = [
+    { id: 'all', label: `全ブランド (${totalAll})`, badge: 'brand-all', activeBg: '#db2777' },
+    ...Object.entries(BRANDS).map(([id, b]) => {
+      const cnt = id === 'cg' ? cgTotal : IDOLS_DB.filter(i => i.brand === id).length;
+      return { id, label: `${b.short} (${cnt})`, badge: b.badgeClass, activeBg: b.color };
+    })
+  ];
+
+  container.innerHTML = options.map(opt => {
+    const isSelected = state.selectedBrand === opt.id;
+    const inlineStyle = isSelected
+      ? `background-color:${opt.activeBg};color:#ffffff;border-color:${opt.activeBg};`
+      : `background-color:#f1f5f9;color:#334155;border-color:#cbd5e1;`;
+    return `
+      <button
+        type="button"
+        onclick="selectBrand('${opt.id}')"
+        style="${inlineStyle}"
+        class="brand-tab ${isSelected ? `${opt.badge} selected` : ''}"
+      >
+        ${opt.label}
+      </button>
+    `;
+  }).join('');
+
+  const attrBar = document.getElementById('cg-attr-bar');
+  if (state.selectedBrand === 'all' || state.selectedBrand === 'cg') {
+    attrBar.classList.remove('hidden');
+  } else {
+    attrBar.classList.add('hidden');
+  }
+}
+
+function renderGrid() {
+  const container = document.getElementById('idols-container');
+  const activeIdols = getActiveIdols();
+  const brandKeys = state.selectedBrand === 'all' ? Object.keys(BRANDS) : [state.selectedBrand];
+
+  let html = '';
+
+  brandKeys.forEach(bKey => {
+    const brandInfo = BRANDS[bKey];
+    const list = activeIdols.filter(i => i.brand === bKey);
+    if (list.length === 0) return;
+
+    const solvedCount = list.filter(i => i.solved).length;
+
+    let subBadgeHtml = '';
+    if (bKey === 'cg') {
+      const cuList = list.filter(i => i.attr === 'Cu');
+      const coList = list.filter(i => i.attr === 'Co');
+      const paList = list.filter(i => i.attr === 'Pa');
+      subBadgeHtml = `
+        <div class="sub-counts">
+          ${cuList.length ? `<span class="sub-pill sub-cu">Cu: <span id="cg-cu-cnt">${cuList.filter(i=>i.solved).length}</span>/${cuList.length}</span>` : ''}
+          ${coList.length ? `<span class="sub-pill sub-co">Co: <span id="cg-co-cnt">${coList.filter(i=>i.solved).length}</span>/${coList.length}</span>` : ''}
+          ${paList.length ? `<span class="sub-pill sub-pa">Pa: <span id="cg-pa-cnt">${paList.filter(i=>i.solved).length}</span>/${paList.length}</span>` : ''}
+        </div>
+      `;
+    }
+
+    html += `
+      <div class="brand-card-section">
+        <div class="brand-header">
+          <div class="brand-title-group">
+            <span class="brand-dot" style="background-color: ${brandInfo.color}"></span>
+            <h2 class="brand-name">${brandInfo.name}</h2>
+            ${subBadgeHtml}
+          </div>
+          <span class="brand-counter">
+            <span id="brand-count-${bKey}">${solvedCount}</span> / ${list.length}
+          </span>
+        </div>
+
+        <div class="idol-grid">
+          ${list.map(idol => renderIdolCard(idol)).join('')}
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+  updateStats();
+}
+
+function renderIdolCard(idol) {
+  const attrTag = idol.attr ? `<span class="attr-tag tag-${idol.attr}">${idol.attr}</span>` : '';
+
+  if (idol.solved) {
+    return `
+      <div id="card-${idol.id}" class="idol-slot solved" style="border-color:${idol.color};background-color:${idol.color}14;">
+        <div class="slot-top">
+          <div class="slot-kana-wrap">
+            <span class="slot-dot" style="background-color:${idol.color}"></span>
+            <span class="slot-kana">${idol.kanaDisplay}</span>
+          </div>
+          ${attrTag}
+        </div>
+        <div class="slot-kanji">${idol.kanjiDisplay}</div>
+      </div>
+    `;
+  }
+
+  if (idol.revealed) {
+    return `
+      <div id="card-${idol.id}" class="idol-slot revealed">
+        <div class="slot-top">
+          <span class="slot-kana">${idol.kanaDisplay}</span>
+          ${attrTag}
+        </div>
+        <div class="slot-kanji">${idol.kanjiDisplay}</div>
+      </div>
+    `;
+  }
+
+  const initialHint = idol.kanaDisplay.charAt(0);
+  return `
+    <div id="card-${idol.id}" class="idol-slot unsolved">
+      ${state.hintEnabled ? `
+        <div class="slot-top">
+          <span class="hint-initial">頭文字: ${initialHint}</span>
+          ${attrTag || `<span class="slot-dot" style="background-color:${idol.color}"></span>`}
+        </div>
+        <div class="hint-text" title="${idol.hint}">${idol.hint}</div>
+      ` : `
+        <div class="q-marks">？？？</div>
+      `}
+    </div>
+  `;
+}
+
+function updateSingleCard(idol) {
+  const el = document.getElementById(`card-${idol.id}`);
+  if (!el) return;
+  el.outerHTML = renderIdolCard(idol);
+  const newEl = document.getElementById(`card-${idol.id}`);
+  if (newEl) newEl.classList.add('pop-in');
+}
+
+function updateStats() {
+  const active = getActiveIdols();
+  const total = active.length;
+  const solved = active.filter(i => i.solved).length;
+  const percent = total > 0 ? ((solved / total) * 100).toFixed(1) : '0.0';
+
+  document.getElementById('score-current').textContent = solved;
+  document.getElementById('score-total').textContent = total;
+  document.getElementById('score-percent').textContent = percent;
+  document.getElementById('progress-bar').style.width = `${percent}%`;
+
+  Object.keys(BRANDS).forEach(bKey => {
+    const bEl = document.getElementById(`brand-count-${bKey}`);
+    if (bEl) {
+      const bSolved = active.filter(i => i.brand === bKey && i.solved).length;
+      bEl.textContent = bSolved;
+    }
+  });
+
+  const cuEl = document.getElementById('cg-cu-cnt');
+  const coEl = document.getElementById('cg-co-cnt');
+  const paEl = document.getElementById('cg-pa-cnt');
+  if (cuEl) cuEl.textContent = active.filter(i => i.brand === 'cg' && i.attr === 'Cu' && i.solved).length;
+  if (coEl) coEl.textContent = active.filter(i => i.brand === 'cg' && i.attr === 'Co' && i.solved).length;
+  if (paEl) paEl.textContent = active.filter(i => i.brand === 'cg' && i.attr === 'Pa' && i.solved).length;
+}
+
+// =========================================================================
+// 5. リアルタイム入力判定
+// =========================================================================
+const inputEl = document.getElementById('idol-input');
+
+inputEl.addEventListener('input', () => {
+  if (state.isFinished) return;
+
+  const normalized = normalizeText(inputEl.value);
+  if (!normalized) return;
+
+  if (!state.isPlaying) {
+    startTimer();
+  }
+
+  const activeIdols = getActiveIdols();
+  const keyProp = state.matchMode === 'easy' ? 'easyKeys' : 'strictKeys';
+  const matched = activeIdols.filter(idol => !idol.solved && idol[keyProp].has(normalized));
+
+  if (matched.length > 0) {
+    matched.forEach(idol => {
+      idol.solved = true;
+      updateSingleCard(idol);
+    });
+
+    inputEl.value = '';
+    playSound('hit');
+    showHitBadge(matched.map(m => m.kanjiDisplay).join(' / '));
+    updateStats();
+
+    const remaining = activeIdols.filter(i => !i.solved).length;
+    if (remaining === 0) {
+      finishGame(true);
+    }
+  }
+});
+
+inputEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') e.preventDefault();
+});
+
+let badgeTimeout = null;
+function showHitBadge(name) {
+  const badge = document.getElementById('last-hit-badge');
+  const nameEl = document.getElementById('last-hit-name');
+  nameEl.textContent = name;
+  badge.classList.add('show');
+
+  clearTimeout(badgeTimeout);
+  badgeTimeout = setTimeout(() => {
+    badge.classList.remove('show');
+  }, 1500);
+}
+
+// =========================================================================
+// 6. タイマー＆コントロール操作
+// =========================================================================
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, '0');
+  const s = (sec % 60).toString().padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function updateTimerDisplay() {
+  const display = document.getElementById('timer-display');
+  const label = document.getElementById('timer-label');
+
+  if (state.timerMode === 'countup') {
+    label.textContent = '経過時間';
+    display.textContent = formatTime(state.elapsedSeconds);
+    display.classList.remove('danger');
+  } else {
+    label.textContent = '残り時間';
+    display.textContent = formatTime(state.remainingSeconds);
+    if (state.remainingSeconds <= 30) {
+      display.classList.add('danger');
+    } else {
+      display.classList.remove('danger');
+    }
+  }
+}
+
+function startTimer() {
+  if (state.isPlaying) return;
+  state.isPlaying = true;
+
+  state.timerInterval = setInterval(() => {
+    state.elapsedSeconds++;
+
+    if (state.timerMode !== 'countup') {
+      state.remainingSeconds--;
+      if (state.remainingSeconds <= 0) {
+        state.remainingSeconds = 0;
+        updateTimerDisplay();
+        finishGame(false, true);
+        return;
+      }
+    }
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function stopTimer() {
+  state.isPlaying = false;
+  if (state.timerInterval) {
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+  }
+}
+
+function selectBrand(brandId) {
+  if (state.selectedBrand === brandId) return;
+  state.selectedBrand = brandId;
+  resetGame();
+}
+
+function setCgAttr(attr) {
+  if (state.cgAttr === attr) return;
+  state.cgAttr = attr;
+
+  const activeStyles = {
+    all: 'background:#2563eb;color:#ffffff;border-color:#2563eb;',
+    Cu:  'background:#db2777;color:#ffffff;border-color:#db2777;',
+    Co:  'background:#0284c7;color:#ffffff;border-color:#0284c7;',
+    Pa:  'background:#d97706;color:#ffffff;border-color:#d97706;'
+  };
+  const inactiveStyles = {
+    all: 'background:#f1f5f9;color:#334155;border-color:#cbd5e1;',
+    Cu:  'background:#fdf2f8;color:#be185d;border-color:#fbcfe8;',
+    Co:  'background:#f0f9ff;color:#0369a1;border-color:#bae6fd;',
+    Pa:  'background:#fffbeb;color:#b45309;border-color:#fde68a;'
+  };
+
+  ['all', 'Cu', 'Co', 'Pa'].forEach(k => {
+    const btn = document.getElementById(`cg-attr-${k}`);
+    if (btn) {
+      btn.setAttribute('style', k === attr ? activeStyles[k] : inactiveStyles[k]);
+    }
+  });
+
+  resetGame();
+}
+
+function setMatchMode(mode) {
+  state.matchMode = mode;
+  document.getElementById('mode-easy').classList.toggle('active', mode === 'easy');
+  document.getElementById('mode-strict').classList.toggle('active', mode === 'strict');
+  inputEl.focus();
+}
+
+function changeTimerMode(val) {
+  state.timerMode = val;
+  resetGame();
+}
+
+function toggleHint() {
+  state.hintEnabled = !state.hintEnabled;
+  if (state.hintEnabled) state.hintUsedCount++;
+  document.getElementById('hint-status').textContent = state.hintEnabled ? 'ON' : 'OFF';
+  document.getElementById('btn-hint').classList.toggle('active', state.hintEnabled);
+  renderGrid();
+  inputEl.focus();
+}
+
+function toggleSound() {
+  state.soundEnabled = !state.soundEnabled;
+  document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+}
+
+function openConfirmGiveUp() {
+  if (state.isFinished) return;
+  document.getElementById('confirm-modal').classList.add('open');
+}
+
+function closeConfirmGiveUp() {
+  document.getElementById('confirm-modal').classList.remove('open');
+  inputEl.focus();
+}
+
+function executeGiveUp() {
+  closeConfirmGiveUp();
+  finishGame(false, false);
+}
+
+// =========================================================================
+// 7. 終了処理 & X (Twitter) シェア機能（サイトURL自動挿入）
+// =========================================================================
+function getShareSiteUrl() {
+  try {
+    const href = window.location.href;
+    if (href && /^https?:\/\//i.test(href)) {
+      return href.split('#')[0];
+    }
+  } catch (e) {}
+  return 'https://imas-ierukana.example.com/';
+}
+
+function finishGame(isCleared, isTimeUp = false) {
+  stopTimer();
+  state.isFinished = true;
+  inputEl.disabled = true;
+  inputEl.placeholder = 'ゲーム終了！リセットボタンで再挑戦できます';
+  document.getElementById('btn-result-reopen').style.display = 'inline-block';
+
+  const active = getActiveIdols();
+  active.forEach(idol => {
+    if (!idol.solved) idol.revealed = true;
+  });
+  renderGrid();
+
+  const total = active.length;
+  const solved = active.filter(i => i.solved).length;
+  const percent = total > 0 ? ((solved / total) * 100).toFixed(1) : '0.0';
+  const timeStr = formatTime(state.elapsedSeconds);
+  const brandLabel = state.selectedBrand === 'all' ? '全ブランド' : BRANDS[state.selectedBrand].name;
+  const attrSuffix = (state.selectedBrand === 'all' || state.selectedBrand === 'cg') && state.cgAttr !== 'all'
+    ? ` [${state.cgAttr}]`
+    : '';
+  const modeLabel = state.matchMode === 'easy' ? '名前のみOK' : 'フルネーム必須';
+  const hintLabel = state.hintUsedCount > 0 ? `ヒントON(${state.hintUsedCount}回)` : 'ノーヒント';
+
+  const titleEl = document.getElementById('result-title');
+  const badgeEl = document.getElementById('result-badge');
+  if (isCleared) {
+    titleEl.textContent = '全アイドル完全制覇おめでとうございます！';
+    badgeEl.textContent = '🏆 PERFECT CLEAR!';
+    playSound('clear');
+  } else if (isTimeUp) {
+    titleEl.textContent = 'タイムアップ！終了です！';
+    badgeEl.textContent = '⏰ TIME UP';
+  } else {
+    titleEl.textContent = 'お疲れ様でした、プロデューサー！';
+    badgeEl.textContent = '🏁 RESULT';
+  }
+
+  document.getElementById('result-subtitle').textContent = `コース：${brandLabel}${attrSuffix}（${modeLabel} / ${hintLabel}）`;
+  document.getElementById('res-score').textContent = solved;
+  document.getElementById('res-total').textContent = total;
+  document.getElementById('res-percent').textContent = percent;
+  document.getElementById('res-time').textContent = timeStr;
+
+  const siteUrl = getShareSiteUrl();
+  const shareText = `【アイドルマスター言えるかな？】\nコース：${brandLabel}${attrSuffix}\n結果：${solved} / ${total}人（達成率 ${percent}%）\nタイム：${timeStr}（${modeLabel}・${hintLabel}）\n#アイドルマスター言えるかな #アイマス #idolmaster\n${siteUrl}`;
+  document.getElementById('share-text').value = shareText;
+
+  openResultModal();
+}
+
+function openResultModal() {
+  document.getElementById('result-modal').classList.add('open');
+}
+
+function closeResultModal() {
+  document.getElementById('result-modal').classList.remove('open');
+}
+
+function shareToTwitter() {
+  const text = document.getElementById('share-text').value;
+  const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+  window.open(tweetUrl, '_blank', 'noopener,noreferrer');
+}
+
+function copyResultText() {
+  const textarea = document.getElementById('share-text');
+  textarea.select();
+  textarea.setSelectionRange(0, 99999);
+  try {
+    document.execCommand('copy');
+    showToast('結果をクリップボードにコピーしました！');
+  } catch (err) {
+    showToast('コピーに失敗しました');
+  }
+}
+
+function resetGame() {
+  stopTimer();
+  state.isFinished = false;
+  state.hintUsedCount = state.hintEnabled ? 1 : 0;
+  state.elapsedSeconds = 0;
+  state.remainingSeconds = state.timerMode === 'countup' ? 0 : parseInt(state.timerMode, 10);
+
+  IDOLS_DB.forEach(idol => {
+    idol.solved = false;
+    idol.revealed = false;
+  });
+
+  inputEl.disabled = false;
+  inputEl.value = '';
+  inputEl.placeholder = 'アイドルの名前を入力（例：天海春香、うづき、手毬...）';
+  document.getElementById('last-hit-badge').classList.remove('show');
+  document.getElementById('btn-result-reopen').style.display = 'none';
+
+  renderBrandButtons();
+  renderGrid();
+  updateTimerDisplay();
+  closeResultModal();
+  inputEl.focus();
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-message').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2500);
+}
+
+// 初期描画（即時実行 + DOMContentLoadedの両対応）
+resetGame();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', resetGame);
+}
+</script>
+</body>
+</html>
